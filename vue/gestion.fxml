@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="vue.GestionController"
+      style="-fx-background-color: #f4f4f4;">
+
+    <!-- HEADER -->
+    <VBox alignment="CENTER" spacing="4"
+          style="-fx-background-color: #1E3A8A; -fx-padding: 15;">
+        <Label text="LOUKILI STORE"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+        <Label text="Clavier  |  Souris  |  Ecran  |  Composants  |  Peripheriques"
+               style="-fx-font-size: 11px; -fx-text-fill: #FFFFFF;"/>
+    </VBox>
+
+    <!-- Contenu principal avec padding -->
+    <VBox spacing="15" style="-fx-padding: 20;">
+
+        <!-- Barre de recherche -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Recherche :"/>
+            <TextField fx:id="searchField" promptText="Filtrer par libelle ou type..."
+                       prefWidth="300" onKeyReleased="#onSearch"/>
+        </HBox>
+
+        <!-- Formulaire de saisie -->
+        <TitledPane text="Formulaire Produit" expanded="true">
+            <GridPane hgap="10" vgap="10">
+                <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                <Label text="Code :"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="codeField"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200"/>
+
+                <Label text="Libelle :"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="libelleField"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Type :"
+                       GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="typeCombo"
+                          GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="200"/>
+
+                <Label text="Quantite :"
+                       GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="quantiteField"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Prix (DH) :"
+                       GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="prixField"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Disponible :"
+                       GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <CheckBox fx:id="disponibleCheck"
+                          GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+            </GridPane>
+        </TitledPane>
+
+        <!-- Boutons d'action -->
+        <HBox spacing="10">
+            <Button text="Ajouter"
+                    onAction="#onAjouter"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-min-width: 90px;"/>
+            <Button text="Modifier"
+                    onAction="#onModifier"
+                    style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-min-width: 90px;"/>
+            <Button text="Supprimer"
+                    onAction="#onSupprimer"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-min-width: 90px;"/>
+            <Button text="Actualiser"
+                    onAction="#onActualiser"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-min-width: 90px;"/>
+        </HBox>
+
+        <!-- Tableau des produits -->
+        <TableView fx:id="tableView" prefHeight="350">
+            <columns>
+                <TableColumn fx:id="colId"
+                             text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colCode"
+                             text="Code" prefWidth="100"/>
+                <TableColumn fx:id="colLibelle"
+                             text="Libelle" prefWidth="200"/>
+                <TableColumn fx:id="colType"
+                             text="Type" prefWidth="120"/>
+                <TableColumn fx:id="colQuantite"
+                             text="Quantite" prefWidth="80"/>
+                <TableColumn fx:id="colPrix"
+                             text="Prix (DH)" prefWidth="80"/>
+                <TableColumn fx:id="colDispo"
+                             text="Disponible" prefWidth="90"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+</VBox>
